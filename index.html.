@@ -4,7 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HugHeart AI</title>
+<title>HugHeart AI - พื้นที่รับฟัง</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 * {
@@ -14,24 +16,23 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #fff0f5;
-    color: #59434d;
+    background: #fff1f5;
+    color: #57434d;
 }
 
-.container {
+.app {
     max-width: 650px;
-    height: 100vh;
+    height: 100dvh;
     margin: auto;
     background: white;
     display: flex;
     flex-direction: column;
 }
 
-/* HEADER */
 header {
-    background: linear-gradient(135deg, #f6a9c1, #e88eae);
+    background: linear-gradient(135deg, #f5b2c7, #e98eae);
     color: white;
-    padding: 20px;
+    padding: 18px;
     text-align: center;
 }
 
@@ -41,26 +42,39 @@ header h2 {
 }
 
 header p {
-    margin: 7px 0 0;
+    margin: 6px 0 0;
     font-size: 13px;
 }
 
-/* CHAT */
+.header-actions {
+    margin-top: 12px;
+}
+
+.new-chat {
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
 #chatBox {
     flex: 1;
     overflow-y: auto;
-    padding: 20px;
+    padding: 18px;
     background: #fff8fa;
 }
 
 .welcome {
     text-align: center;
-    padding: 35px 10px;
-    line-height: 1.7;
+    padding: 30px 10px;
+    line-height: 1.8;
+    color: #a66e84;
 }
 
 .welcome h3 {
-    color: #dc80a1;
+    color: #dc82a1;
     font-size: 22px;
 }
 
@@ -82,21 +96,26 @@ header p {
     padding: 13px 16px;
     border-radius: 18px;
     line-height: 1.7;
-    overflow-wrap: anywhere;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .user .bubble {
-    background: #ee9fba;
+    background: #ed9fba;
     color: white;
     border-bottom-right-radius: 5px;
 }
 
 .ai .bubble {
     background: white;
-    border: 1px solid #f2d6e0;
-    color: #59434d;
+    border: 1px solid #f1d6e0;
     border-bottom-left-radius: 5px;
+}
+
+.time {
+    font-size: 10px;
+    color: #b99ba6;
+    margin-top: 5px;
 }
 
 .loading {
@@ -105,124 +124,167 @@ header p {
     padding: 10px;
 }
 
-/* INPUT */
 .input-area {
-    padding: 15px;
-    border-top: 1px solid #f3dce5;
+    padding: 13px;
     background: white;
+    border-top: 1px solid #f2dce5;
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #a36e82;
+}
+
+.options input {
+    accent-color: #ed91ad;
 }
 
 .input-row {
     display: flex;
-    gap: 9px;
-    align-items: center;
+    gap: 8px;
 }
 
-input {
+#userInput {
     flex: 1;
     min-width: 0;
-    padding: 14px;
     border: 1px solid #edbfd0;
     border-radius: 25px;
-    outline: none;
+    padding: 13px;
     font-size: 15px;
+    outline: none;
 }
 
-input:focus {
-    border-color: #e88eae;
+#userInput:focus {
+    border-color: #e98eae;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-}
-
-.send {
+#sendBtn {
     width: 48px;
     height: 48px;
+    border: none;
     border-radius: 50%;
     background: #ed91ad;
     color: white;
-    font-size: 21px;
+    font-size: 22px;
+    cursor: pointer;
 }
 
-.send:disabled {
+#sendBtn:disabled {
     opacity: .5;
-}
-
-.new-chat {
-    background: #fff0f5;
-    color: #d77c9b;
-    padding: 10px 15px;
-    border-radius: 20px;
-    margin-top: 10px;
 }
 
 footer {
     text-align: center;
+    padding-top: 10px;
     font-size: 11px;
     color: #bd8298;
-    padding-top: 10px;
+}
+
+@media (max-width: 500px) {
+    .app {
+        width: 100%;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-<header>
-    <h2>♡ HugHeart AI</h2>
-    <p>พื้นที่รับฟังทุกความรู้สึก</p>
-    <p>● พร้อมรับฟังคุณเสมอ</p>
-</header>
+    <header>
+        <h2>♡ HugHeart AI</h2>
+        <p>พื้นที่รับฟังและส่งต่อกำลังใจ</p>
 
-<div id="chatBox">
+        <div class="header-actions">
+            <button class="new-chat" onclick="newChat()">
+                ↻ เริ่มแชทใหม่
+            </button>
+        </div>
+    </header>
 
-    <div class="welcome" id="welcome">
-        <h3>ยินดีต้อนรับสู่ HugHeart ♡</h3>
-        <p>วันนี้เป็นอย่างไรบ้าง?</p>
-        <p>มีเรื่องอะไรไม่สบายใจหรือเปล่า</p>
-        <p>คุณสามารถเล่าให้เราฟังได้เลยนะ</p>
-    </div>
+    <main id="chatBox">
 
-</div>
+        <div class="welcome" id="welcome">
+            <h3>ยินดีต้อนรับสู่ HugHeart ♡</h3>
+            <p>วันนี้เป็นอย่างไรบ้าง?</p>
+            <p>หากมีเรื่องไม่สบายใจ สามารถเล่าให้เราฟังได้</p>
+            <p>เราพร้อมรับฟังโดยไม่ตัดสินคุณ</p>
+        </div>
 
-<div class="input-area">
+        <div class="message ai">
+            <div class="bubble">
+                สวัสดีค่ะ ♡ ฉันคือ HugHeart AI
+                คุณสามารถเล่าความรู้สึกหรือปัญหาที่กำลังพบเจอได้เลยนะ
+            </div>
+        </div>
 
-    <div class="input-row">
+    </main>
 
-        <input
-            type="text"
-            id="userInput"
-            placeholder="พิมพ์สิ่งที่อยู่ในใจ..."
-            autocomplete="off"
-        >
+    <section class="input-area">
 
-        <button class="send" id="sendBtn"
-        onclick="sendMessage()">➤</button>
+        <div class="options">
+            <input type="checkbox" id="anonymous" checked>
+            <label for="anonymous">ไม่เปิดเผยตัวตน</label>
+        </div>
 
-    </div>
+        <div class="input-row">
 
-    <button class="new-chat" onclick="newChat()">
-        ↻ เริ่มบทสนทนาใหม่
-    </button>
+            <input
+                type="text"
+                id="userInput"
+                placeholder="พิมพ์สิ่งที่อยู่ในใจ..."
+                maxlength="2000"
+                autocomplete="off"
+            >
 
-    <footer>
-        HugHeart ♡ ทุกความรู้สึกของคุณมีความหมาย
-    </footer>
+            <button id="sendBtn" onclick="sendMessage()">
+                ➤
+            </button>
 
-</div>
+        </div>
+
+        <footer>
+            HugHeart ♡ ทุกความรู้สึกมีความหมาย
+        </footer>
+
+    </section>
 
 </div>
 
 <script>
+
+// =================================
+// 1. ตั้งค่าระบบ
+// =================================
+
+// URL ของระบบ AI หลังบ้าน
+const API_URL = "ใส่_URL_BACKEND";
+
+// ตั้งค่า Supabase
+const SUPABASE_URL = "ใส่_PROJECT_URL";
+const SUPABASE_ANON_KEY = "ใส่_PUBLISHABLE_KEY";
+
+// สร้าง Supabase
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
 
 const chatBox = document.getElementById("chatBox");
 const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 
 let history = [];
+let busy = false;
+
+// =================================
+// 2. แสดงข้อความในแชท
+// =================================
 
 function addMessage(text, type) {
 
@@ -237,15 +299,59 @@ function addMessage(text, type) {
     chatBox.appendChild(row);
 
     chatBox.scrollTop = chatBox.scrollHeight;
+
 }
+
+// =================================
+// 3. บันทึกข้อมูลลง Supabase
+// =================================
+
+async function saveMessage(
+    message,
+    emotion,
+    anonymous,
+    encouragement
+) {
+
+    const { error } = await db
+        .from("hugheart")
+        .insert([{
+            username: anonymous ? "Anonymous" : "Guest",
+            topic: "การระบายความรู้สึก",
+            message: message,
+            emotion: emotion,
+            anonymous: anonymous,
+            encouragement: encouragement,
+            created_at: new Date().toISOString()
+        }]);
+
+    if (error) {
+        console.error("Supabase:", error);
+        throw new Error("บันทึกข้อมูลไม่สำเร็จ");
+    }
+
+}
+
+// =================================
+// 4. ส่งข้อความให้ AI
+// =================================
 
 async function sendMessage() {
 
     const text = userInput.value.trim();
 
-    if (!text || sendBtn.disabled) return;
+    if (!text || busy) return;
+
+    if (API_URL.includes("ใส่_")) {
+        alert("กรุณาตั้งค่า URL ของระบบ AI ก่อนใช้งาน");
+        return;
+    }
 
     document.getElementById("welcome")?.remove();
+
+    const emotion = "ไม่ระบุ";
+    const anonymous =
+        document.getElementById("anonymous").checked;
 
     addMessage(text, "user");
 
@@ -255,87 +361,120 @@ async function sendMessage() {
     });
 
     userInput.value = "";
+    busy = true;
     sendBtn.disabled = true;
 
     const loading = document.createElement("div");
     loading.className = "loading";
-    loading.textContent = "HugHeart AI กำลังอ่านข้อความ...";
+    loading.textContent = "♡ HugHeart AI กำลังตอบ...";
     chatBox.appendChild(loading);
 
     try {
 
-        // ส่งข้อความไปยังระบบ AI หลังบ้าน
-        const response = await fetch("/api/chat", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                messages: history
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("AI connection failed");
-        }
+        const response = await fetch(
+            API_URL + "/api/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    messages: history
+                })
+            }
+        );
 
         const data = await response.json();
 
-        loading.remove();
+        if (!response.ok) {
+            throw new Error(data.error || "AI ตอบกลับไม่สำเร็จ");
+        }
 
         const answer = data.reply;
 
         if (!answer) {
-            throw new Error("No AI response");
+            throw new Error("ไม่พบข้อความตอบกลับจาก AI");
         }
-
-        addMessage(answer, "ai");
 
         history.push({
             role: "assistant",
             content: answer
         });
 
+        loading.remove();
+
+        addMessage(answer, "ai");
+
+        // บันทึกข้อความลง Supabase
+        try {
+            await saveMessage(
+                text,
+                emotion,
+                anonymous,
+                answer
+            );
+        } catch (saveError) {
+            console.error(saveError);
+            alert("AI ตอบแล้ว แต่บันทึกฐานข้อมูลไม่สำเร็จ");
+        }
+
     } catch (error) {
 
         loading.remove();
 
+        history.pop();
+
         addMessage(
-            "ขอโทษนะ ตอนนี้ยังไม่สามารถเชื่อมต่อ AI ได้ กรุณาลองใหม่อีกครั้งนะ ♡",
+            "ขอโทษนะ ตอนนี้ระบบยังไม่สามารถตอบกลับได้ กรุณาลองใหม่อีกครั้งค่ะ ♡",
             "ai"
         );
-
-        history.pop();
 
         console.error(error);
 
     } finally {
 
+        busy = false;
         sendBtn.disabled = false;
         userInput.focus();
 
     }
+
 }
 
+// =================================
+// 5. เริ่มบทสนทนาใหม่
+// =================================
+
 function newChat() {
+
+    if (busy) return;
 
     history = [];
 
     chatBox.innerHTML = `
         <div class="welcome" id="welcome">
-            <h3>ยินดีต้อนรับกลับมา ♡</h3>
-            <p>เริ่มต้นบทสนทนาใหม่ได้เลย</p>
-            <p>HugHeart พร้อมรับฟังคุณนะ</p>
+            <h3>เริ่มต้นบทสนทนาใหม่ ♡</h3>
+            <p>วันนี้มีอะไรอยากเล่าให้ HugHeart ฟังไหม?</p>
+            <p>เราพร้อมรับฟังคุณเสมอ</p>
+        </div>
+
+        <div class="message ai">
+            <div class="bubble">
+                สวัสดีค่ะ วันนี้อยากพูดคุยเรื่องอะไรดีคะ?
+            </div>
         </div>
     `;
 
 }
 
+// =================================
+// 6. กด Enter เพื่อส่งข้อความ
+// =================================
+
 userInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
+        event.preventDefault();
         sendMessage();
     }
 
