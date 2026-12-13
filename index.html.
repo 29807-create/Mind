@@ -114,101 +114,355 @@ footer {
 
 <body>
 
-<header>
-    <h1>♡ HugHeart ♡</h1>
-    <p>พื้นที่เล็ก ๆ สำหรับรับฟังและส่งต่อกำลังใจ</p>
-</header>
 
-<div class="container">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HugHeart | พื้นที่รับฟัง</title>
 
-    <h2>แบ่งปันความรู้สึกของคุณ</h2>
-    <p style="text-align:center;">
-        ไม่ว่าคุณกำลังเจออะไร เราพร้อมรับฟังเสมอ
-    </p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <form id="hugForm">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        <label>ชื่อผู้ใช้งาน</label>
-        <input type="text" id="username"
-        placeholder="ใส่ชื่อหรือชื่อสมมติ">
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+    color: #57434c;
+}
 
-        <label>หัวข้อที่ต้องการระบาย</label>
-        <input type="text" id="topic"
-        placeholder="วันนี้อยากเล่าเรื่องอะไร">
+.chat-container {
+    max-width: 500px;
+    height: 100vh;
+    margin: auto;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 15px #e9cbd5;
+}
 
-        <label>ข้อความของคุณ</label>
-        <textarea id="message"
-        placeholder="เขียนสิ่งที่อยู่ในใจได้เลย..."></textarea>
+.header {
+    background: #ed9db8;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
 
-        <label>ความรู้สึกตอนนี้</label>
+.header h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.status {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.chat-area {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background: #fff7fa;
+}
+
+.welcome {
+    text-align: center;
+    color: #b77d91;
+    padding: 20px 5px;
+    line-height: 1.7;
+}
+
+.message {
+    display: flex;
+    margin: 13px 0;
+}
+
+.user {
+    justify-content: flex-end;
+}
+
+.bot {
+    justify-content: flex-start;
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.user .bubble {
+    background: #ed9db8;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.bot .bubble {
+    background: white;
+    border: 1px solid #f2d5df;
+    color: #654b56;
+    border-bottom-left-radius: 5px;
+}
+
+.time {
+    font-size: 10px;
+    color: #b99ba6;
+    margin-top: 5px;
+}
+
+.input-area {
+    padding: 13px;
+    border-top: 1px solid #f3dce5;
+    background: white;
+}
+
+label {
+    font-size: 13px;
+    color: #a36e82;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #edc5d3;
+    border-radius: 10px;
+    background: white;
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.options input {
+    accent-color: #ed91ad;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #edc5d3;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #ed91ad;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: #bd8298;
+    padding-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h2>♡ HugHeart</h2>
+        <p>พื้นที่รับฟังและส่งต่อกำลังใจ</p>
+        <div class="status">● พร้อมรับฟังทุกความรู้สึก</div>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+
+        <div class="welcome">
+            <h3>ยินดีต้อนรับสู่ HugHeart ♡</h3>
+            <p>วันนี้เป็นอย่างไรบ้าง?</p>
+            <p>มีอะไรอยากเล่า เราพร้อมรับฟังนะ</p>
+        </div>
+
+        <div class="message bot">
+            <div class="bubble">
+                สวัสดีค่ะ ♡ ไม่ว่าจะเป็นเรื่องเล็กหรือเรื่องใหญ่
+                คุณสามารถแบ่งปันความรู้สึกได้ที่นี่
+            </div>
+        </div>
+
+    </div>
+
+    <div class="input-area">
+
+        <label>ความรู้สึกของคุณ</label>
+
         <select id="emotion">
-            <option value="">เลือกความรู้สึก</option>
-            <option value="มีความสุข">มีความสุข</option>
-            <option value="เศร้า">เศร้า</option>
-            <option value="เครียด">เครียด</option>
-            <option value="กังวล">กังวล</option>
-            <option value="เหนื่อย">เหนื่อย</option>
-            <option value="ท้อแท้">ท้อแท้</option>
-            <option value="อื่น ๆ">อื่น ๆ</option>
+            <option value="มีความสุข">😊 มีความสุข</option>
+            <option value="เศร้า">😢 เศร้า</option>
+            <option value="เครียด">😣 เครียด</option>
+            <option value="กังวล">😟 กังวล</option>
+            <option value="เหนื่อย">😔 เหนื่อย</option>
+            <option value="ท้อแท้">🥺 ท้อแท้</option>
+            <option value="อื่น ๆ">💗 อื่น ๆ</option>
         </select>
 
-        <label class="anonymous">
+        <div class="options">
             <input type="checkbox" id="anonymous">
-            ไม่เปิดเผยตัวตน
-        </label>
+            <label for="anonymous">ไม่เปิดเผยตัวตน</label>
+        </div>
 
-        <button type="submit">
-            ส่งข้อความ ♡
-        </button>
+        <form class="chat-form" id="chatForm">
 
-    </form>
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="พิมพ์ข้อความที่อยากเล่า..."
+                required
+            >
 
-    <div class="result" id="result"></div>
+            <button type="submit" id="sendBtn">➤</button>
+
+        </form>
+
+        <footer>
+            HugHeart ♡ ทุกความรู้สึกมีความหมาย
+        </footer>
+
+    </div>
 
 </div>
 
-<footer>
-    HugHeart ♡ เพราะทุกความรู้สึกมีความหมาย
-</footer>
-
 <script>
-document.getElementById("hugForm")
-.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+// ตั้งค่า Supabase
+const SUPABASE_URL = "ใส่_PROJECT_URL";
+const SUPABASE_KEY = "ใส่_ANON_PUBLIC_KEY";
 
-    const username =
-        document.getElementById("username").value.trim();
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-    const topic =
-        document.getElementById("topic").value.trim();
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const chatArea = document.getElementById("chatArea");
+const sendBtn = document.getElementById("sendBtn");
 
-    const message =
-        document.getElementById("message").value.trim();
+function addMessage(text, type) {
 
-    const emotion =
-        document.getElementById("emotion").value;
+    const message = document.createElement("div");
+    message.className = "message " + type;
 
-    const anonymous =
-        document.getElementById("anonymous").checked;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = text;
 
-    if (!username || !topic || !message || !emotion) {
-        alert("กรุณากรอกข้อมูลให้ครบทุกช่อง");
-        return;
+    message.appendChild(bubble);
+    chatArea.appendChild(message);
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function getEncouragement() {
+
+    const replies = [
+        "ขอบคุณที่แบ่งปันเรื่องราวนะ ♡ ทุกความรู้สึกของคุณมีความหมาย",
+        "วันนี้อาจจะเหนื่อยหน่อย แต่ขอให้ใจดีกับตัวเองนะ",
+        "คุณไม่จำเป็นต้องเข้มแข็งตลอดเวลาก็ได้ เราพร้อมรับฟังนะ",
+        "ค่อย ๆ ก้าวไปทีละวันนะ คุณทำได้ดีแล้ว",
+        "อย่าลืมว่าคุณมีคุณค่าในแบบของตัวเองเสมอ ♡"
+    ];
+
+    return replies[Math.floor(Math.random() * replies.length)];
+}
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const message = input.value.trim();
+    const emotion = document.getElementById("emotion").value;
+    const anonymous = document.getElementById("anonymous").checked;
+
+    if (!message) return;
+
+    sendBtn.disabled = true;
+
+    const username = anonymous ? "Anonymous" : "Guest";
+    const topic = "การระบายความรู้สึก";
+
+    const encouragement = getEncouragement();
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("hugheart")
+            .insert([{
+                username: username,
+                topic: topic,
+                message: message,
+                emotion: emotion,
+                anonymous: anonymous,
+                encouragement: encouragement,
+                created_at: new Date().toISOString()
+            }]);
+
+        if (error) throw error;
+
+        addMessage(message, "user");
+
+        input.value = "";
+
+        setTimeout(function() {
+            addMessage(encouragement, "bot");
+        }, 500);
+
+    } catch (error) {
+
+        alert("ไม่สามารถบันทึกข้อความได้ กรุณาตรวจสอบการเชื่อมต่อ Supabase");
+
+        console.error(error);
+
+    } finally {
+        sendBtn.disabled = false;
+        input.focus();
     }
 
-    const result = document.getElementById("result");
+});
 
-    result.style.display = "block";
+</script>
 
-    result.innerHTML = `
-        <h3>♡ ขอบคุณที่แบ่งปันความรู้สึก ♡</h3>
-        <p>หัวข้อ: ${escapeHTML(topic)}</p>
-        <p>ข้อความ: ${escapeHTML(message)}</p>
-        <p>ความรู้สึก: ${escapeHTML(emotion)}</p>
-        <p>ผู้ส่ง: ${anonymous ? "ไม่เปิดเผยตัวตน" : escapeHTML(username)}</p>
-        <p>ขอให้รู้ไว้ว่าคุณไม่ได้อยู่คนเดียวนะ ♡</p>
-    `;
+</body>
+</html>
+
 
     this.reset();
 });
