@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HugHeart AI - พื้นที่รับฟัง</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>HugHeart AI</title>
 
 <style>
 * {
@@ -16,12 +14,13 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #fff1f5;
-    color: #57434d;
+    background: #fff0f5;
+    color: #59434d;
 }
 
-.app {
-    max-width: 650px;
+.container {
+    max-width: 700px;
+    height: 100vh;
     height: 100dvh;
     margin: auto;
     background: white;
@@ -30,9 +29,9 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, #f5b2c7, #e98eae);
+    background: linear-gradient(135deg, #f6a9c1, #e88eae);
     color: white;
-    padding: 18px;
+    padding: 20px;
     text-align: center;
 }
 
@@ -42,40 +41,26 @@ header h2 {
 }
 
 header p {
-    margin: 6px 0 0;
+    margin: 7px 0 0;
     font-size: 13px;
-}
-
-.header-actions {
-    margin-top: 12px;
-}
-
-.new-chat {
-    border: 1px solid white;
-    background: transparent;
-    color: white;
-    border-radius: 20px;
-    padding: 8px 15px;
-    cursor: pointer;
 }
 
 #chatBox {
     flex: 1;
     overflow-y: auto;
-    padding: 18px;
+    padding: 20px;
     background: #fff8fa;
 }
 
 .welcome {
     text-align: center;
-    padding: 30px 10px;
+    padding: 35px 10px;
     line-height: 1.8;
-    color: #a66e84;
 }
 
 .welcome h3 {
-    color: #dc82a1;
-    font-size: 22px;
+    color: #dc80a1;
+    font-size: 23px;
 }
 
 .message {
@@ -95,27 +80,22 @@ header p {
     max-width: 85%;
     padding: 13px 16px;
     border-radius: 18px;
-    line-height: 1.7;
-    white-space: pre-wrap;
+    line-height: 1.8;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .user .bubble {
-    background: #ed9fba;
+    background: #ee9fba;
     color: white;
     border-bottom-right-radius: 5px;
 }
 
 .ai .bubble {
     background: white;
-    border: 1px solid #f1d6e0;
+    border: 1px solid #f2d6e0;
+    color: #59434d;
     border-bottom-left-radius: 5px;
-}
-
-.time {
-    font-size: 10px;
-    color: #b99ba6;
-    margin-top: 5px;
 }
 
 .loading {
@@ -125,68 +105,80 @@ header p {
 }
 
 .input-area {
-    padding: 13px;
+    padding: 15px;
+    border-top: 1px solid #f3dce5;
     background: white;
-    border-top: 1px solid #f2dce5;
-}
-
-.options {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: #a36e82;
-}
-
-.options input {
-    accent-color: #ed91ad;
 }
 
 .input-row {
     display: flex;
-    gap: 8px;
+    gap: 9px;
+    align-items: center;
 }
 
-#userInput {
+input {
     flex: 1;
     min-width: 0;
+    padding: 14px;
     border: 1px solid #edbfd0;
     border-radius: 25px;
-    padding: 13px;
-    font-size: 15px;
     outline: none;
+    font-size: 15px;
 }
 
-#userInput:focus {
-    border-color: #e98eae;
+input:focus {
+    border-color: #e88eae;
 }
 
-#sendBtn {
-    width: 48px;
-    height: 48px;
+button {
     border: none;
-    border-radius: 50%;
-    background: #ed91ad;
-    color: white;
-    font-size: 22px;
     cursor: pointer;
 }
 
-#sendBtn:disabled {
+.send {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ed91ad;
+    color: white;
+    font-size: 21px;
+}
+
+.send:hover {
+    background: #d97899;
+}
+
+.send:disabled {
     opacity: .5;
+}
+
+.new-chat {
+    background: #fff0f5;
+    color: #d77c9b;
+    padding: 10px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
 }
 
 footer {
     text-align: center;
-    padding-top: 10px;
     font-size: 11px;
     color: #bd8298;
+    padding-top: 10px;
 }
 
-@media (max-width: 500px) {
-    .app {
-        width: 100%;
+@media (max-width: 600px) {
+    header {
+        padding: 17px;
+    }
+
+    #chatBox {
+        padding: 14px;
+    }
+
+    .bubble {
+        max-width: 90%;
+        font-size: 14px;
     }
 }
 </style>
@@ -194,97 +186,63 @@ footer {
 
 <body>
 
-<div class="app">
+<div class="container">
 
-    <header>
-        <h2>♡ HugHeart AI</h2>
-        <p>พื้นที่รับฟังและส่งต่อกำลังใจ</p>
+<header>
+    <h2>♡ HugHeart AI</h2>
+    <p>พื้นที่รับฟังทุกความรู้สึก</p>
+    <p>● พร้อมรับฟังคุณเสมอ</p>
+</header>
 
-        <div class="header-actions">
-            <button class="new-chat" onclick="newChat()">
-                ↻ เริ่มแชทใหม่
-            </button>
-        </div>
-    </header>
+<div id="chatBox">
 
-    <main id="chatBox">
-
-        <div class="welcome" id="welcome">
-            <h3>ยินดีต้อนรับสู่ HugHeart ♡</h3>
-            <p>วันนี้เป็นอย่างไรบ้าง?</p>
-            <p>หากมีเรื่องไม่สบายใจ สามารถเล่าให้เราฟังได้</p>
-            <p>เราพร้อมรับฟังโดยไม่ตัดสินคุณ</p>
-        </div>
-
-        <div class="message ai">
-            <div class="bubble">
-                สวัสดีค่ะ ♡ ฉันคือ HugHeart AI
-                คุณสามารถเล่าความรู้สึกหรือปัญหาที่กำลังพบเจอได้เลยนะ
-            </div>
-        </div>
-
-    </main>
-
-    <section class="input-area">
-
-        <div class="options">
-            <input type="checkbox" id="anonymous" checked>
-            <label for="anonymous">ไม่เปิดเผยตัวตน</label>
-        </div>
-
-        <div class="input-row">
-
-            <input
-                type="text"
-                id="userInput"
-                placeholder="พิมพ์สิ่งที่อยู่ในใจ..."
-                maxlength="2000"
-                autocomplete="off"
-            >
-
-            <button id="sendBtn" onclick="sendMessage()">
-                ➤
-            </button>
-
-        </div>
-
-        <footer>
-            HugHeart ♡ ทุกความรู้สึกมีความหมาย
-        </footer>
-
-    </section>
+    <div class="welcome" id="welcome">
+        <h3>ยินดีต้อนรับสู่ HugHeart ♡</h3>
+        <p>วันนี้เป็นอย่างไรบ้าง?</p>
+        <p>มีเรื่องอะไรไม่สบายใจหรือเปล่า</p>
+        <p>คุณสามารถเล่าให้เราฟังได้เลยนะ</p>
+    </div>
 
 </div>
 
+<div class="input-area">
+
+    <div class="input-row">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="พิมพ์สิ่งที่อยู่ในใจ..."
+            autocomplete="off"
+        >
+
+        <button
+            class="send"
+            id="sendBtn"
+            onclick="sendMessage()"
+        >➤</button>
+
+    </div>
+
+    <button class="new-chat" onclick="newChat()">
+        ↻ เริ่มบทสนทนาใหม่
+    </button>
+
+    <footer>
+        HugHeart ♡ ทุกความรู้สึกของคุณมีความหมาย
+    </footer>
+
+</div>
+</div>
+
 <script>
-
-// =================================
-// 1. ตั้งค่าระบบ
-// =================================
-
-// URL ของระบบ AI หลังบ้าน
-const API_URL = "ใส่_URL_BACKEND";
-
-// ตั้งค่า Supabase
-const SUPABASE_URL = "ใส่_PROJECT_URL";
-const SUPABASE_ANON_KEY = "ใส่_PUBLISHABLE_KEY";
-
-// สร้าง Supabase
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
 
 const chatBox = document.getElementById("chatBox");
 const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 
 let history = [];
-let busy = false;
-
-// =================================
-// 2. แสดงข้อความในแชท
-// =================================
+let lastTopic = "";
 
 function addMessage(text, type) {
 
@@ -299,59 +257,116 @@ function addMessage(text, type) {
     chatBox.appendChild(row);
 
     chatBox.scrollTop = chatBox.scrollHeight;
-
 }
 
-// =================================
-// 3. บันทึกข้อมูลลง Supabase
-// =================================
+function analyzeMessage(text) {
 
-async function saveMessage(
-    message,
-    emotion,
-    anonymous,
-    encouragement
-) {
+    const msg = text.toLowerCase();
 
-    const { error } = await db
-        .from("hugheart")
-        .insert([{
-            username: anonymous ? "Anonymous" : "Guest",
-            topic: "การระบายความรู้สึก",
-            message: message,
-            emotion: emotion,
-            anonymous: anonymous,
-            encouragement: encouragement,
-            created_at: new Date().toISOString()
-        }]);
+    const topics = [
+        {
+            name: "เรียน",
+            words: ["เรียน", "สอบ", "การบ้าน", "คะแนน", "ครู", "มหาลัย", "มหาวิทยาลัย"],
+            replies: [
+                "เรื่องเรียนอาจทำให้รู้สึกกดดันได้มากเลยนะคะ โดยเฉพาะเมื่อมีหลายอย่างต้องรับผิดชอบพร้อมกัน อยากเล่าให้เราฟังไหมคะว่าเรื่องไหนที่กังวลที่สุด ♡",
+                "เราเข้าใจนะคะว่าการเรียนมีหลายสิ่งที่ต้องจัดการ คุณไม่จำเป็นต้องทำทุกอย่างให้สมบูรณ์แบบในครั้งเดียวก็ได้นะคะ",
+                "บางครั้งความกดดันจากการเรียนก็ทำให้เหนื่อยได้เหมือนกัน ตอนนี้สิ่งที่ทำให้คุณหนักใจที่สุดคืออะไรคะ?"
+            ]
+        },
+        {
+            name: "ความรัก",
+            words: ["แฟน", "รัก", "เลิก", "อกหัก", "นอกใจ", "คิดถึง", "ทะเลาะ", "ความรัก"],
+            replies: [
+                "เรื่องความรักมีความรู้สึกหลายอย่างเข้ามาเกี่ยวข้องเลยนะคะ เราอยากรับฟังเรื่องราวของคุณ คุณกำลังเจอกับอะไรอยู่หรือเปล่า ♡",
+                "ความสัมพันธ์บางครั้งก็ทำให้เราสับสนได้เหมือนกันนะคะ ความรู้สึกของคุณสำคัญเสมอ อยากเล่าให้เราฟังไหมคะ?",
+                "เราเข้าใจว่าความรักอาจไม่ได้เป็นเรื่องง่ายเสมอไป ตอนนี้มีอะไรที่ทำให้คุณรู้สึกไม่สบายใจเกี่ยวกับความสัมพันธ์หรือเปล่าคะ?"
+            ]
+        },
+        {
+            name: "ครอบครัว",
+            words: ["พ่อ", "แม่", "ครอบครัว", "ผู้ปกครอง", "ที่บ้าน"],
+            replies: [
+                "เรื่องครอบครัวอาจเป็นเรื่องที่พูดออกมาได้ยากนะคะ เราพร้อมรับฟังโดยไม่ตัดสิน คุณอยากเล่าเพิ่มเติมไหมคะ?",
+                "บางครั้งคนในครอบครัวอาจมีความเข้าใจไม่ตรงกัน ความรู้สึกของคุณก็มีความสำคัญนะคะ",
+                "ฟังดูเหมือนเรื่องนี้จะส่งผลต่อความรู้สึกของคุณมากเลย อยากเล่าไหมว่าเกิดอะไรขึ้น?"
+            ]
+        },
+        {
+            name: "เหนื่อย",
+            words: ["เหนื่อย", "หมดแรง", "ท้อ", "ไม่ไหว", "กดดัน", "เครียด", "พัก"],
+            replies: [
+                "คุณคงผ่านอะไรหลายอย่างมาเลยนะคะ ไม่จำเป็นต้องเข้มแข็งตลอดเวลาก็ได้ ลองให้เวลาตัวเองได้พักบ้างนะ ♡",
+                "เราเข้าใจว่าคุณอาจกำลังเหนื่อย ไม่ต้องรีบจัดการทุกอย่างในตอนนี้ก็ได้นะคะ",
+                "วันนี้อาจเป็นวันที่หนักสำหรับคุณ ลองเล่าให้เราฟังได้ไหมว่าอะไรทำให้รู้สึกเหนื่อยมากที่สุด?"
+            ]
+        },
+        {
+            name: "เศร้า",
+            words: ["เศร้า", "ร้องไห้", "เสียใจ", "โดดเดี่ยว", "ไม่มีใคร", "เหงา"],
+            replies: [
+                "เราเข้าใจนะคะว่าตอนที่รู้สึกเศร้า ทุกอย่างอาจดูหนักไปหมด คุณไม่จำเป็นต้องเก็บทุกอย่างไว้คนเดียวนะ ♡",
+                "ขอบคุณที่ไว้ใจเล่าให้เราฟังนะคะ อยากบอกเราไหมว่าอะไรทำให้คุณรู้สึกแบบนี้?",
+                "ความรู้สึกของคุณสำคัญนะคะ เราอยากรับฟังเรื่องราวของคุณมากขึ้น"
+            ]
+        },
+        {
+            name: "เพื่อน",
+            words: ["เพื่อน", "โดนแกล้ง", "นินทา", "ทะเลาะกับเพื่อน"],
+            replies: [
+                "ความสัมพันธ์ระหว่างเพื่อนบางครั้งก็ทำให้เรารู้สึกไม่สบายใจได้นะคะ เกิดอะไรขึ้นกับเพื่อนของคุณหรือเปล่า?",
+                "การมีปัญหากับเพื่อนอาจทำให้รู้สึกหนักใจมากเลย คุณอยากเล่าเหตุการณ์ที่เกิดขึ้นไหมคะ?",
+                "เราอยากฟังมุมมองของคุณนะคะ ตอนนี้สิ่งที่ทำให้คุณเสียใจเกี่ยวกับเพื่อนคืออะไร?"
+            ]
+        }
+    ];
 
-    if (error) {
-        console.error("Supabase:", error);
-        throw new Error("บันทึกข้อมูลไม่สำเร็จ");
+    for (const topic of topics) {
+
+        if (topic.words.some(word => msg.includes(word))) {
+
+            lastTopic = topic.name;
+
+            return topic.replies[
+                Math.floor(Math.random() * topic.replies.length)
+            ];
+        }
     }
 
+    if (
+        lastTopic &&
+        ["เพราะ", "แล้ว", "คือ", "แต่", "เขา", "มัน"].some(w => msg.includes(w))
+    ) {
+        return "ขอบคุณที่เล่าเพิ่มเติมนะคะ เราอยากเข้าใจเรื่องราวของคุณให้มากขึ้น สิ่งที่เกิดขึ้นส่งผลต่อความรู้สึกของคุณอย่างไรบ้างคะ?";
+    }
+
+    if (["สวัสดี", "ดีค่ะ", "ดีครับ", "hello", "hi"].some(w => msg.includes(w))) {
+        return "สวัสดีค่ะ ♡ ยินดีที่ได้พูดคุยกับคุณ วันนี้เป็นอย่างไรบ้างคะ?";
+    }
+
+    if (msg.includes("ขอบคุณ")) {
+        return "ยินดีเสมอเลยค่ะ ♡ ขอบคุณที่ไว้วางใจ HugHeart นะคะ";
+    }
+
+    const generalReplies = [
+        "ขอบคุณที่แบ่งปันเรื่องราวให้เราฟังนะคะ อยากเล่าเพิ่มเติมไหมว่าเรื่องนี้เกิดขึ้นได้อย่างไร?",
+        "เราอยากเข้าใจความรู้สึกของคุณให้มากขึ้นค่ะ ตอนนี้คุณรู้สึกอย่างไรกับสิ่งที่เกิดขึ้น?",
+        "ฟังดูเป็นเรื่องที่มีความหมายกับคุณมากเลยนะคะ อยากเล่าให้เราฟังอีกไหม?",
+        "ความรู้สึกของคุณมีความสำคัญเสมอนะคะ เราพร้อมรับฟังเรื่องราวของคุณ ♡",
+        "ลองค่อย ๆ เล่าให้เราฟังได้นะคะ ไม่ต้องรีบเรียบเรียงทุกอย่างให้สมบูรณ์แบบก็ได้"
+    ];
+
+    return generalReplies[
+        Math.floor(Math.random() * generalReplies.length)
+    ];
 }
 
-// =================================
-// 4. ส่งข้อความให้ AI
-// =================================
-
-async function sendMessage() {
+function sendMessage() {
 
     const text = userInput.value.trim();
 
-    if (!text || busy) return;
-
-    if (API_URL.includes("ใส่_")) {
-        alert("กรุณาตั้งค่า URL ของระบบ AI ก่อนใช้งาน");
-        return;
-    }
+    if (!text || sendBtn.disabled) return;
 
     document.getElementById("welcome")?.remove();
-
-    const emotion = "ไม่ระบุ";
-    const anonymous =
-        document.getElementById("anonymous").checked;
 
     addMessage(text, "user");
 
@@ -361,120 +376,55 @@ async function sendMessage() {
     });
 
     userInput.value = "";
-    busy = true;
     sendBtn.disabled = true;
 
     const loading = document.createElement("div");
     loading.className = "loading";
-    loading.textContent = "♡ HugHeart AI กำลังตอบ...";
+    loading.textContent = "HugHeart กำลังอ่านข้อความ...";
     chatBox.appendChild(loading);
 
-    try {
+    chatBox.scrollTop = chatBox.scrollHeight;
 
-        const response = await fetch(
-            API_URL + "/api/chat",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    messages: history
-                })
-            }
-        );
+    setTimeout(() => {
 
-        const data = await response.json();
+        loading.remove();
 
-        if (!response.ok) {
-            throw new Error(data.error || "AI ตอบกลับไม่สำเร็จ");
-        }
+        const answer = analyzeMessage(text);
 
-        const answer = data.reply;
-
-        if (!answer) {
-            throw new Error("ไม่พบข้อความตอบกลับจาก AI");
-        }
+        addMessage(answer, "ai");
 
         history.push({
             role: "assistant",
             content: answer
         });
 
-        loading.remove();
-
-        addMessage(answer, "ai");
-
-        // บันทึกข้อความลง Supabase
-        try {
-            await saveMessage(
-                text,
-                emotion,
-                anonymous,
-                answer
-            );
-        } catch (saveError) {
-            console.error(saveError);
-            alert("AI ตอบแล้ว แต่บันทึกฐานข้อมูลไม่สำเร็จ");
-        }
-
-    } catch (error) {
-
-        loading.remove();
-
-        history.pop();
-
-        addMessage(
-            "ขอโทษนะ ตอนนี้ระบบยังไม่สามารถตอบกลับได้ กรุณาลองใหม่อีกครั้งค่ะ ♡",
-            "ai"
-        );
-
-        console.error(error);
-
-    } finally {
-
-        busy = false;
         sendBtn.disabled = false;
         userInput.focus();
 
-    }
-
+    }, 800);
 }
-
-// =================================
-// 5. เริ่มบทสนทนาใหม่
-// =================================
 
 function newChat() {
 
-    if (busy) return;
-
     history = [];
+    lastTopic = "";
 
     chatBox.innerHTML = `
         <div class="welcome" id="welcome">
-            <h3>เริ่มต้นบทสนทนาใหม่ ♡</h3>
-            <p>วันนี้มีอะไรอยากเล่าให้ HugHeart ฟังไหม?</p>
-            <p>เราพร้อมรับฟังคุณเสมอ</p>
-        </div>
-
-        <div class="message ai">
-            <div class="bubble">
-                สวัสดีค่ะ วันนี้อยากพูดคุยเรื่องอะไรดีคะ?
-            </div>
+            <h3>ยินดีต้อนรับกลับมา ♡</h3>
+            <p>เริ่มต้นบทสนทนาใหม่ได้เลย</p>
+            <p>HugHeart พร้อมรับฟังคุณนะ</p>
         </div>
     `;
 
+    userInput.value = "";
+    sendBtn.disabled = false;
+    userInput.focus();
 }
-
-// =================================
-// 6. กด Enter เพื่อส่งข้อความ
-// =================================
 
 userInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
-        event.preventDefault();
         sendMessage();
     }
 
