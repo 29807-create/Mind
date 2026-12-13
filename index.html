@@ -1,0 +1,44 @@
+
+CREATE TABLE hugheart (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(50),
+    topic VARCHAR(100),
+    message TEXT,
+    emotion VARCHAR(50),
+    anonymous BOOLEAN,
+    encouragement TEXT,
+    created_at TIMESTAMP
+);
+
+INSERT INTO hugheart
+(username, topic, message, emotion, anonymous, encouragement, created_at)
+VALUES
+('Smile', 'เรื่องการเรียน',
+ 'รู้สึกกดดันกับการเรียนและการสอบ',
+ 'เครียด', FALSE,
+ 'ค่อย ๆ ทำไปทีละอย่าง เป็นกำลังใจให้นะ',
+ NOW()),
+
+('Sky', 'เรื่องครอบครัว',
+ 'บางครั้งรู้สึกว่าไม่มีใครเข้าใจ',
+ 'เศร้า', TRUE,
+ 'คุณไม่ได้อยู่คนเดียวนะ ทุกความรู้สึกมีความหมาย',
+ NOW()),
+
+('Moon', 'เรื่องความรัก',
+ 'รู้สึกสับสนกับความสัมพันธ์',
+ 'กังวล', FALSE,
+ 'ให้เวลากับตัวเองและดูแลความรู้สึกของตัวเองนะ',
+ NOW()),
+
+('Star', 'ความไม่มั่นใจ',
+ 'รู้สึกว่าตัวเองยังทำได้ไม่ดีพอ',
+ 'ท้อแท้', TRUE,
+ 'คุณมีคุณค่าในแบบของตัวเองเสมอ',
+ NOW()),
+
+('Hope', 'ชีวิตประจำวัน',
+ 'อยากมีพื้นที่สำหรับระบายความรู้สึก',
+ 'เหนื่อย', FALSE,
+ 'ขอให้พรุ่งนี้เป็นวันที่ดีขึ้นนะ',
+ NOW());
